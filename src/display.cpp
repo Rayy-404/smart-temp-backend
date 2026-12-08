@@ -74,7 +74,7 @@ void begin() {
   }
 #endif
 
-  showSplash("SMART TEMP", "SMKN 1 BOYOLANGU");
+  showSplash("SMART TEMP", "IOT MONITOR");
 }
 
 void showSplash(const char* line1, const char* line2) {

@@ -139,14 +139,14 @@ Deno.serve(async (req: Request) => {
 
   const thresholdLabel = Deno.env.get("ALERT_THRESHOLD_LABEL") ?? "30";
   const tempText = Number(record.temperature).toFixed(1);
-  const humText = Number(record.humidity).toFixed(0);
+  const humText = Number(record.humidity) > 0 ? `${Number(record.humidity).toFixed(0)}%` : "N/A";
   const fanText = record.relay_status ? "OTOMATIS MENYALA" : "MATI";
   const timeText = formatWIB(record.created_at);
 
   const message = [
     isTest ? "🧪 *UJI COBA NOTIFIKASI SMART TEMP*" : "⚠️ *PERINGATAN SUHU PANAS!*",
     `Suhu saat ini: *${tempText}°C* (Batas: ${thresholdLabel}°C)`,
-    `Kelembapan: *${humText}%*`,
+    `Kelembapan: *${humText}*`,
     `Status Kipas: *${fanText}*`,
     `Waktu: ${timeText}`,
   ].join("\n");

@@ -4,9 +4,9 @@ Ikuti langkah berikut untuk mengaktifkan penyimpanan riwayat data dan notifikasi
 
 ## 1. Buat Proyek Supabase & Jalankan Skema SQL
 1. Buka [supabase.com](https://supabase.com) dan buat **New Project**.
-2. Buka menu **SQL Editor** $\rightarrow$ **New Query**.
+2. Buka menu **SQL Editor → New Query**.
 3. Salin seluruh isi file `schema.sql`, tempel di SQL Editor, lalu klik **Run**.
-4. Ambil kredensial dari menu **Project Settings $\rightarrow$ API**:
+4. Ambil kredensial dari menu **Project Settings → API**:
    - **Project URL** (`https://xxxxx.supabase.co`)
    - **anon public key**
 5. Masukkan keduanya ke firmware ESP8266 pada `include/secrets.h`, dan berikan **Project URL** + **anon public key** (hanya akses `SELECT`) kepada rekan tim Frontend untuk integrasi grafik & Export CSV.
@@ -35,11 +35,11 @@ npx supabase functions deploy telegram-alert --no-verify-jwt
 ```bash
 npx supabase functions deploy telegram-bot --no-verify-jwt
 ```
-Lalu aktifkan webhook Telegram dengan membuka URL berikut di browser:
-`https://api.telegram.org/bot<BOT_TOKEN>/setWebhook?url=https://<PROJECT_REF>.supabase.co/functions/v1/telegram-bot`
+Lalu aktifkan webhook Telegram dengan membuka URL berikut di browser (pastikan slug di akhir URL sesuai slug Edge Function Anda di Supabase Dashboard):
+`https://api.telegram.org/bot<BOT_TOKEN>/setWebhook?url=https://<PROJECT_REF>.supabase.co/functions/v1/<FUNCTION_SLUG>`
 
 ## 4. Aktifkan Database Webhook di Supabase
-1. Di Supabase Dashboard, buka **Database $\rightarrow$ Webhooks $\rightarrow$ Create a new hook**.
+1. Di Supabase Dashboard, buka **Database → Webhooks → Create a new hook**.
 2. Isi konfigurasi:
    - **Name:** `notify_hot_temperature`
    - **Table:** `public.temperature_logs`

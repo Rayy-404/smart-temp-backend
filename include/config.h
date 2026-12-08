@@ -9,7 +9,7 @@
 
 // --- Sensor & Layar Terdeteksi / Terpasang ---
 #define HAS_DS18B20           1   // TERDETEKSI di D3 (GPIO0) - suhu presisi (+/-0.5 C)
-#define HAS_DHT11             1   // TERDETEKSI di D4 (GPIO2) - suhu & kelembapan
+#define HAS_DHT11             1   // DHT11 di D7 (GPIO13) - suhu & kelembapan
 #define HAS_OLED              1   // TERDETEKSI di I2C 0x3C (D1=SCL, D2=SDA)
 #define HAS_LCD_I2C           1   // LCD 16x2 I2C PCF8574 (auto-detect 0x27 / 0x3F di D1/D2)
 
@@ -26,7 +26,7 @@
 #define USE_SIMULATED_SENSOR  0
 
 // --- Pemetaan Pin NodeMCU ESP8266 ---
-// PERINGATAN: D4 (GPIO2) digunakan oleh DHT11, jangan dipakai sebagai LED_BUILTIN!
+// Catatan: D4 (GPIO2) terhubung ke LED_BUILTIN (active-LOW) pada board ESP-12E.
 #define PIN_I2C_SCL           D1  // GPIO5 - OLED SCL
 #define PIN_I2C_SDA           D2  // GPIO4 - OLED SDA
 #define OLED_I2C_ADDR         0x3C

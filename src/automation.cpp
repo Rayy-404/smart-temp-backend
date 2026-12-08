@@ -102,6 +102,10 @@ void evaluate(SystemState& state) {
 
 void setMode(SystemState& state, bool modeAuto) {
   if (state.modeAuto != modeAuto) {
+    // Sinkronkan status kipas saat pindah AUTO -> MANUAL (bumpless handover)
+    if (state.modeAuto && !modeAuto) {
+      state.manualRelay = state.relayOn;
+    }
     state.modeAuto = modeAuto;
     saveSettings(state);
   }

@@ -125,7 +125,7 @@ void apply(const SystemState& state) {
 void testPin(const String& pinName) {
   struct PinMap { const char* name; uint8_t gpio; };
   static const PinMap PINS[] = {
-    {"D0", D0}, {"D5", D5}, {"D6", D6}, {"D7", D7}, {"D8", D8}
+    {"D0", D0}, {"D4", D4}, {"D5", D5}, {"D6", D6}, {"D8", D8}
   };
   for (const auto& p : PINS) {
     if (pinName.equalsIgnoreCase(p.name)) {
@@ -139,7 +139,7 @@ void testPin(const String& pinName) {
       return;
     }
   }
-  Serial.println(F("[TEST] Pin tidak valid atau sedang dipakai sensor/I2C (gunakan D0, D5, D6, D7, D8)."));
+  Serial.println(F("[TEST] Pin tidak valid atau sedang dipakai sensor/I2C (gunakan D0, D4, D5, D6, D8)."));
 }
 
 } // namespace Actuators

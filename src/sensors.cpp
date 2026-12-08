@@ -39,7 +39,7 @@ void begin() {
 
 #if HAS_DHT11
   g_dht.begin();
-  Serial.println(F("[SENSORS] DHT11 on D4: initialized"));
+  Serial.printf("[SENSORS] DHT11 (GPIO%d): initialized\n", PIN_DHT);
 #endif
 
 #if HAS_PIR

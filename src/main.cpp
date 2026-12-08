@@ -67,9 +67,11 @@ static void handleSerialCommand(String line) {
     Serial.printf("[CLI] Threshold diubah ke %.1f C\n", g_state.thresholdC);
   } else if (upper == "MUTE") {
     g_state.buzzerMuted = true;
+    Network::publishNow(g_state);
     Serial.println(F("[CLI] Buzzer muted"));
   } else if (upper == "UNMUTE") {
     g_state.buzzerMuted = false;
+    Network::publishNow(g_state);
     Serial.println(F("[CLI] Buzzer unmuted"));
   } else if (upper.startsWith("TEST ")) {
     Actuators::testPin(upper.substring(5));
@@ -83,7 +85,7 @@ void setup() {
   delay(500);
   Serial.println(F("\n==========================================="));
   Serial.println(F("  SMART TEMP MONITOR - ESP8266 FIRMWARE"));
-  Serial.println(F("  SMKN 1 Boyolangu | IoT Final Project"));
+  Serial.println(F("  IoT Temperature Monitoring & Cooling"));
   Serial.println(F("==========================================="));
 
   Display::begin();
